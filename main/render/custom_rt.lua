@@ -1,0 +1,87 @@
+local M = {}
+
+function M.create_new_rt(self)
+	local width = render.get_window_width()
+	local height = render.get_window_height()
+
+	local color_params = {
+		format = graphics.TEXTURE_FORMAT_RGBA,
+		width = width,
+		height = height,
+		min_filter = graphics.TEXTURE_FILTER_LINEAR,
+		mag_filter = graphics.TEXTURE_FILTER_LINEAR,
+		u_wrap = graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,
+		v_wrap = graphics.TEXTURE_WRAP_CLAMP_TO_EDGE,
+	}
+
+	local depth_params = {
+		format = graphics.TEXTURE_FORMAT_DEPTH,
+		width = width,
+		height = height,
+	}
+
+	local rt = {
+		handle = render.render_target({
+			[graphics.BUFFER_TYPE_COLOR0_BIT] = color_params,
+			[graphics.BUFFER_TYPE_DEPTH_BIT] = depth_params,
+		}),
+
+		width = width,
+		height = height,
+	}
+
+	return setmetatable(rt, {
+		__index = M
+	})
+end
+
+function M:init_rt()
+	render.set_render_target(self.handle)
+	render.set_viewport(0, 0, self.width, self.height)
+end
+
+function M:draw_rt(predicate)
+	render.set_render_target(render.RENDER_TARGET_DEFAULT)
+
+	-- Draw the fullscreen quad
+	render.set_view(vmath.matrix4())
+	render.set_projection(
+		vmath.matrix4_orthographic(-0.5, 0.5, -0.5, 0.5, -1, 1)
+	)
+
+	render.set_viewport(0, 0, self.width, self.height)
+
+	render.enable_texture(0, self.handle, graphics.BUFFER_TYPE_COLOR0_BIT)
+
+	render.draw(predicate)
+	render.disable_texture(0)
+end
+
+function M:resize_rt()
+	local width = render.get_window_width()
+	local height = render.get_window_height()
+
+	if self.width == width and self.height == height then
+		return false
+	end
+
+	render.set_render_target_size(
+		self.handle,
+		width,
+		height
+	)
+
+	self.width = width
+	self.height = height
+
+	return true
+end
+
+function M:delete()
+	if self.handle then
+		render.delete_render_target(self.handle)
+		self.handle = nil
+	end
+end
+
+return M
