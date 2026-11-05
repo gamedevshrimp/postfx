@@ -1,6 +1,6 @@
 local M = {}
 
-function M.create_new_rt(self)
+function M.create_new_rt()
 	local width = render.get_window_width()
 	local height = render.get_window_height()
 
@@ -42,17 +42,14 @@ end
 
 function M:draw_rt(predicate)
 	render.set_render_target(render.RENDER_TARGET_DEFAULT)
+	render.set_viewport(0, 0, self.width, self.height)
 
-	-- Draw the fullscreen quad
 	render.set_view(vmath.matrix4())
 	render.set_projection(
 		vmath.matrix4_orthographic(-0.5, 0.5, -0.5, 0.5, -1, 1)
 	)
 
-	render.set_viewport(0, 0, self.width, self.height)
-
 	render.enable_texture(0, self.handle, graphics.BUFFER_TYPE_COLOR0_BIT)
-
 	render.draw(predicate)
 	render.disable_texture(0)
 end

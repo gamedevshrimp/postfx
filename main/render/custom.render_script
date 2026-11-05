@@ -183,8 +183,6 @@ function init(self)
 end
 
 function update(self)
-    self.new_rt:resize_rt()
-    self.new_rt:init_rt()
     
     local state = self.state
     if not state.valid then
@@ -192,6 +190,9 @@ function update(self)
             return
         end
     end
+
+    self.new_rt:init_rt()
+    self.new_rt:resize_rt()
 
     local predicates = self.predicates
     -- clear screen buffers
@@ -239,7 +240,6 @@ function update(self)
     render.draw(predicates.debug_text, camera_gui.options)
     render.disable_state(graphics.STATE_STENCIL_TEST)
     render.disable_state(graphics.STATE_BLEND)
-
 
     self.new_rt:draw_rt(self.predicates.custom_rt)
 end

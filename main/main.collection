@@ -11,8 +11,6 @@ embedded_instances {
   "  name: \\\"default\\\"\\n"
   "  material: \\\"/main/custom_rt/custom_rt.material\\\"\\n"
   "}\\n"
-  "mesh_name: \\\"Plane_001Mesh\\\"\\n"
-  "mesh_index: 0\\n"
   "\"\n"
   "}\n"
   ""
@@ -29,10 +27,10 @@ embedded_instances {
   "  texture: \\\"/main/base.atlas\\\"\\n"
   "}\\n"
   "\"\n"
-  "  position {\n"
-  "    x: 200.0\n"
-  "    y: 200.0\n"
-  "  }\n"
   "}\n"
   ""
+  position {
+    x: 360.0
+    y: 131.0
+  }
 }
