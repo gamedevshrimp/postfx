@@ -74,6 +74,24 @@ function M:resize_rt()
 	return true
 end
 
+function M:copy_rt(predicate, source_rt)
+	render.set_render_target(self.handle)
+	render.set_viewport(0, 0, self.width, self.height)
+	render.set_view(vmath.matrix4())
+	render.set_projection(
+		vmath.matrix4_orthographic(-0.5, 0.5, -0.5, 0.5, -1, 1)
+	)
+	render.enable_texture(
+		0,
+		source_rt.handle,
+		graphics.BUFFER_TYPE_COLOR0_BIT
+	)
+
+	render.draw(predicate)
+	render.disable_texture(0)
+	render.set_render_target(render.RENDER_TARGET_DEFAULT)
+end
+
 function M:delete()
 	if self.handle then
 		render.delete_render_target(self.handle)
