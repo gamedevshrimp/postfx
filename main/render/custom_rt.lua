@@ -6,6 +6,7 @@
 local M = {}
 
 M.MATERIAL_GRAYSCALE = "grayscale"
+M.MATERIAL_VIGNETTE = "vignette"
 M.MATERIAL_CUSTOM_RT = "custom_rt"
 
 --- Creates a new render target.

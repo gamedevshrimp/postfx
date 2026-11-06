@@ -245,7 +245,7 @@ function update(self)
     self.postprocess_rt_a:copy_rt(
         self.predicates.custom_rt,
         self.new_rt,
-        rt_module.MATERIAL_GRAYSCALE
+        rt_module.MATERIAL_VIGNETTE
     )
     self.postprocess_rt_a:draw_rt(self.predicates.custom_rt)
 end

@@ -3,3 +3,11 @@ render_resources {
   name: "grayscale"
   path: "/main/render/effects/grayscale/grayscale.material"
 }
+render_resources {
+  name: "vignette"
+  path: "/main/render/effects/vignette/vignette.material"
+}
+render_resources {
+  name: "custom_rt"
+  path: "/main/custom_rt/custom_rt.material"
+}
