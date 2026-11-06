@@ -9,6 +9,21 @@ M.MATERIAL_GRAYSCALE = "grayscale"
 M.MATERIAL_VIGNETTE = "vignette"
 M.MATERIAL_CUSTOM_RT = "custom_rt"
 
+M.effects = {
+	{
+		material = M.MATERIAL_GRAYSCALE,
+		enabled = true
+	},
+	{
+		material = M.MATERIAL_VIGNETTE,
+		enabled = true
+	},
+	{
+		material = M.MATERIAL_GRAYSCALE,
+		enabled = true
+	},
+}
+
 --- Creates a new render target.
 ---@return RenderTarget
 function M.create_new_rt()

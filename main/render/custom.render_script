@@ -181,6 +181,7 @@ function init(self)
     -- Create new RT module
     self.new_rt = rt_module.create_new_rt()
     self.postprocess_rt_a = rt_module.create_new_rt()
+    self.postprocess_rt_b = rt_module.create_new_rt()
 end
 
 function update(self)
@@ -193,6 +194,7 @@ function update(self)
 
     self.new_rt:resize_rt()
     self.postprocess_rt_a:resize_rt()
+    self.postprocess_rt_b:resize_rt()
     self.new_rt:init_rt()
 
     local predicates = self.predicates
@@ -242,12 +244,29 @@ function update(self)
     render.disable_state(graphics.STATE_STENCIL_TEST)
     render.disable_state(graphics.STATE_BLEND)
 
-    self.postprocess_rt_a:copy_rt(
-        self.predicates.custom_rt,
-        self.new_rt,
-        rt_module.MATERIAL_VIGNETTE
-    )
-    self.postprocess_rt_a:draw_rt(self.predicates.custom_rt)
+    -- Apply Render targets
+    local source_rt = self.new_rt
+    local destination_rt = self.postprocess_rt_a
+
+    for _, effect in ipairs(rt_module.effects) do
+        if effect.enabled then
+            destination_rt:copy_rt(
+                self.predicates.custom_rt,
+                source_rt,
+                effect.material
+            )
+
+            source_rt = destination_rt
+
+            if destination_rt == self.postprocess_rt_a then
+                destination_rt = self.postprocess_rt_b
+            else
+                destination_rt = self.postprocess_rt_a
+            end
+        end
+    end
+
+    source_rt:draw_rt(self.predicates.custom_rt)
 end
 
 function on_message(self, message_id, message)
