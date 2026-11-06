@@ -184,7 +184,6 @@ function init(self)
 end
 
 function update(self)
-    
     local state = self.state
     if not state.valid then
         if not update_state(state) then
@@ -243,7 +242,11 @@ function update(self)
     render.disable_state(graphics.STATE_STENCIL_TEST)
     render.disable_state(graphics.STATE_BLEND)
 
-    self.postprocess_rt_a:copy_rt(self.predicates.custom_rt, self.new_rt)
+    self.postprocess_rt_a:copy_rt(
+        self.predicates.custom_rt,
+        self.new_rt,
+        rt_module.MATERIAL_GRAYSCALE
+    )
     self.postprocess_rt_a:draw_rt(self.predicates.custom_rt)
 end
 

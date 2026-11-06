@@ -74,7 +74,11 @@ function M:resize_rt()
 	return true
 end
 
-function M:copy_rt(predicate, source_rt)
+--- Copies the contents of another render target into this render target.
+---@param predicate render_predicate Predicate used to draw the fullscreen quad.
+---@param source_rt RenderTarget Source render target.
+---@param material string|hash|nil Optional material override.
+function M:copy_rt(predicate, source_rt, material)
 	render.set_render_target(self.handle)
 	render.set_viewport(0, 0, self.width, self.height)
 	render.set_view(vmath.matrix4())
@@ -87,7 +91,15 @@ function M:copy_rt(predicate, source_rt)
 		graphics.BUFFER_TYPE_COLOR0_BIT
 	)
 
+	if material then
+		render.enable_material(material)
+	end
 	render.draw(predicate)
+
+	if material then
+		render.disable_material()
+	end
+	
 	render.disable_texture(0)
 	render.set_render_target(render.RENDER_TARGET_DEFAULT)
 end

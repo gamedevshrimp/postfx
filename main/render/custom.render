@@ -1,1 +1,5 @@
 script: "/main/render/custom.render_script"
+render_resources {
+  name: "grayscale"
+  path: "/main/render/effects/grayscale/grayscale.material"
+}
