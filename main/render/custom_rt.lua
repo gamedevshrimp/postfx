@@ -1,5 +1,15 @@
+---@class RenderTarget
+---@field handle render_target
+---@field width integer
+---@field height integer
+
 local M = {}
 
+M.MATERIAL_GRAYSCALE = "grayscale"
+M.MATERIAL_CUSTOM_RT = "custom_rt"
+
+--- Creates a new render target.
+---@return RenderTarget
 function M.create_new_rt()
 	local width = render.get_window_width()
 	local height = render.get_window_height()
@@ -54,6 +64,8 @@ function M:draw_rt(predicate)
 	render.disable_texture(0)
 end
 
+--- Resizes the render target to match the current window size.
+---@return boolean True if the size was changed, otherwise false.
 function M:resize_rt()
 	local width = render.get_window_width()
 	local height = render.get_window_height()
