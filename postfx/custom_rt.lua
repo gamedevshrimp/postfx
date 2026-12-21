@@ -9,6 +9,8 @@ M.MATERIAL_GRAYSCALE = "grayscale"
 M.MATERIAL_VIGNETTE = "vignette"
 M.MATERIAL_CUSTOM_RT = "custom_rt"
 
+M.MSG_SET_EFFECT = hash("set_effect")
+
 ---The render script in the update function goes through all effects
 ---if an effect has the flag set to true, apply it
 M.effects = {

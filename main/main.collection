@@ -2,6 +2,19 @@ name: "main"
 instances {
   id: "custom_rt"
   prototype: "/postfx/custom_rt/custom_rt.go"
+  component_properties {
+    id: "custom_rt"
+    properties {
+      id: "vignette_enabled"
+      value: "true"
+      type: PROPERTY_TYPE_BOOLEAN
+    }
+    properties {
+      id: "grayscale_enabled"
+      value: "true"
+      type: PROPERTY_TYPE_BOOLEAN
+    }
+  }
 }
 scale_along_z: 0
 embedded_instances {

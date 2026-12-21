@@ -339,5 +339,11 @@ function on_message(self, message_id, message)
 	elseif message_id == MSG_USE_FIXED_FIT_PROJ then
 		init_camera(camera, get_fixed_fit_projection, message.near, message.far)
 		update_camera(camera, state)
+	elseif message_id == rt_module.MSG_SET_EFFECT then
+		for _, effect in ipairs(rt_module.effects) do
+			if effect.material == message.name then
+				effect.enabled = message.enabled
+			end
+		end
 	end
 end

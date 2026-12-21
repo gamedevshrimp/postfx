@@ -1,0 +1,18 @@
+local rt_module = require("postfx.custom_rt")
+
+go.property("vignette_enabled", true)
+go.property("grayscale_enabled", true)
+
+local effects = {
+	{ name = "vignette", prop = "vignette_enabled" },
+	{ name = "grayscale", prop = "grayscale_enabled" },
+}
+
+function init(self)
+	for _, fx in ipairs(effects) do
+		msg.post("@render:", rt_module.MSG_SET_EFFECT, {
+			name = fx.name,
+			enabled = self[fx.prop],
+		})
+	end
+end

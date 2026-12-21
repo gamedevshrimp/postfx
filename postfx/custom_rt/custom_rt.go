@@ -1,3 +1,7 @@
+components {
+  id: "custom_rt"
+  component: "/postfx/custom_rt/custom_rt.script"
+}
 embedded_components {
   id: "model"
   type: "model"
