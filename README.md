@@ -1,13 +1,17 @@
-# Welcome to Defold
-
-This project was created from the "empty" project template.
-
-The settings in ["game.project"](defold://open?path=/game.project) are all the default. A bootstrap empty ["main.collection"](defold://open?path=/main/main.collection) is included.
-
-Check out [the documentation pages](https://defold.com/learn) for examples, tutorials, manuals and API docs.
-
-If you run into trouble, help is available in [our forum](https://forum.defold.com).
-
-Happy Defolding!
+# PostFX
+A Defold library that contains some post effects that you can often use in your games.
 
 ---
+
+### Post Effects
+1. Vignette
+2. Grayscale
+
+### How to install
+1. Open your game.project file and add the following lines to the dependencies field in the project section:
+```
+https://github.com/gamedevshrimp/postfx/archive/refs/tags/v0.0.2.zip
+```
+2. Switch to `/postfx/custom.render` in the Bootstrap section.
+
+3. Add the "custom_rt" game object to the main scene.
