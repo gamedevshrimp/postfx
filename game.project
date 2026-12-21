@@ -22,4 +22,10 @@ scale_mode = no_scale
 
 [project]
 title = postfx
+developer = Evgenii Starostin
+version = 0.0.1
+
+[library]
+include_dirs = /main/render
+defold_min_version = 1.14.2
 

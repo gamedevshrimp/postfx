@@ -1,6 +1,6 @@
 name: "grayscale"
 tags: "custom_rt"
-vertex_program: "/main/custom_rt/custom_rt.vp"
+vertex_program: "/main/render/custom_rt/material/custom_rt.vp"
 fragment_program: "/main/render/effects/vignette/vignette.fp"
 vertex_constants {
   name: "mtx_view"

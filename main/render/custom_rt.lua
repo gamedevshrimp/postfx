@@ -9,18 +9,16 @@ M.MATERIAL_GRAYSCALE = "grayscale"
 M.MATERIAL_VIGNETTE = "vignette"
 M.MATERIAL_CUSTOM_RT = "custom_rt"
 
+---The render script in the update function goes through all effects
+---if an effect has the flag set to true, apply it
 M.effects = {
 	{
 		material = M.MATERIAL_GRAYSCALE,
-		enabled = true
+		enabled = true,
 	},
 	{
 		material = M.MATERIAL_VIGNETTE,
-		enabled = true
-	},
-	{
-		material = M.MATERIAL_GRAYSCALE,
-		enabled = true
+		enabled = true,
 	},
 }
 
@@ -57,7 +55,7 @@ function M.create_new_rt()
 	}
 
 	return setmetatable(rt, {
-		__index = M
+		__index = M,
 	})
 end
 
@@ -90,11 +88,7 @@ function M:resize_rt()
 		return false
 	end
 
-	render.set_render_target_size(
-		self.handle,
-		width,
-		height
-	)
+	render.set_render_target_size(self.handle, width, height)
 
 	self.width = width
 	self.height = height
@@ -113,11 +107,7 @@ function M:copy_rt(predicate, source_rt, material)
 	render.set_projection(
 		vmath.matrix4_orthographic(-0.5, 0.5, -0.5, 0.5, -1, 1)
 	)
-	render.enable_texture(
-		0,
-		source_rt.handle,
-		graphics.BUFFER_TYPE_COLOR0_BIT
-	)
+	render.enable_texture(0, source_rt.handle, graphics.BUFFER_TYPE_COLOR0_BIT)
 
 	if material then
 		render.enable_material(material)
@@ -127,7 +117,7 @@ function M:copy_rt(predicate, source_rt, material)
 	if material then
 		render.disable_material()
 	end
-	
+
 	render.disable_texture(0)
 	render.set_render_target(render.RENDER_TARGET_DEFAULT)
 end

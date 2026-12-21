@@ -9,5 +9,5 @@ render_resources {
 }
 render_resources {
   name: "custom_rt"
-  path: "/main/custom_rt/custom_rt.material"
+  path: "/main/render/custom_rt/material/custom_rt.material"
 }

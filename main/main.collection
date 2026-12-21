@@ -1,20 +1,9 @@
 name: "main"
-scale_along_z: 0
-embedded_instances {
+instances {
   id: "custom_rt"
-  data: "embedded_components {\n"
-  "  id: \"model\"\n"
-  "  type: \"model\"\n"
-  "  data: \"mesh: \\\"/builtins/assets/gltf/quad.gltf\\\"\\n"
-  "name: \\\"{{NAME}}\\\"\\n"
-  "materials {\\n"
-  "  name: \\\"default\\\"\\n"
-  "  material: \\\"/main/custom_rt/custom_rt.material\\\"\\n"
-  "}\\n"
-  "\"\n"
-  "}\n"
-  ""
+  prototype: "/main/render/custom_rt/custom_rt.go"
 }
+scale_along_z: 0
 embedded_instances {
   id: "test"
   data: "embedded_components {\n"
