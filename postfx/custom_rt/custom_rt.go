@@ -5,7 +5,7 @@ embedded_components {
   "name: \"{{NAME}}\"\n"
   "materials {\n"
   "  name: \"default\"\n"
-  "  material: \"/main/render/custom_rt/material/custom_rt.material\"\n"
+  "  material: \"/postfx/custom_rt/material/custom_rt.material\"\n"
   "}\n"
   ""
 }

@@ -1,4 +1,4 @@
-local rt_module = require("main.render.custom_rt")
+local rt_module = require("postfx.custom_rt")
 --
 -- message constants
 --

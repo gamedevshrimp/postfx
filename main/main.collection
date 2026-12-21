@@ -1,7 +1,7 @@
 name: "main"
 instances {
   id: "custom_rt"
-  prototype: "/main/render/custom_rt/custom_rt.go"
+  prototype: "/postfx/custom_rt/custom_rt.go"
 }
 scale_along_z: 0
 embedded_instances {

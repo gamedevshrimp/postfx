@@ -1,0 +1,13 @@
+script: "/postfx/custom.render_script"
+render_resources {
+  name: "grayscale"
+  path: "/postfx/effects/grayscale/grayscale.material"
+}
+render_resources {
+  name: "vignette"
+  path: "/postfx/effects/vignette/vignette.material"
+}
+render_resources {
+  name: "custom_rt"
+  path: "/postfx/custom_rt/material/custom_rt.material"
+}
