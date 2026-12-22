@@ -26,14 +26,11 @@ M.effects = {
 		material = M.MATERIAL_VIGNETTE,
 		enabled = true,
 		params = {
-			intensity = 2,
 			radius = 0.75,
-			softness = 0.45,
 			color = vmath.vector4(0, 0, 0, 1),
 		},
 		pack = function(param, constant)
-			constant.vignette_params =
-				vmath.vector4(param.intensity, param.radius, param.softness, 0)
+			constant.vignette_params = vmath.vector4(param.radius, 0, 0, 0)
 			constant.vignette_color = param.color
 		end,
 	},

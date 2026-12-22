@@ -18,9 +18,10 @@ fragment_constants {
   }
 }
 fragment_constants {
-  name: "vignette_radius"
+  name: "vignette_params"
   type: CONSTANT_TYPE_USER
   value {
+    x: 1.0
   }
 }
 samplers {

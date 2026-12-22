@@ -10,8 +10,13 @@ instances {
       type: PROPERTY_TYPE_BOOLEAN
     }
     properties {
+      id: "vignette_radius"
+      value: "0.4"
+      type: PROPERTY_TYPE_NUMBER
+    }
+    properties {
       id: "vignette_color"
-      value: "1.0, 0.0, 0.0, 0.1"
+      value: "1.0, 0.0, 0.0, 1.0"
       type: PROPERTY_TYPE_VECTOR4
     }
     properties {
@@ -37,7 +42,76 @@ embedded_instances {
   "}\n"
   ""
   position {
-    x: 360.0
-    y: 131.0
+    x: 427.6746
+    y: 347.55865
+  }
+}
+embedded_instances {
+  id: "test1"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"logo_256\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 256.0\\n"
+  "  y: 256.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/base.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 725.44275
+    y: 112.95342
+  }
+}
+embedded_instances {
+  id: "test2"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"logo_256\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 256.0\\n"
+  "  y: 256.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/base.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 738.9777
+    y: 708.48975
+  }
+}
+embedded_instances {
+  id: "test3"
+  data: "embedded_components {\n"
+  "  id: \"sprite\"\n"
+  "  type: \"sprite\"\n"
+  "  data: \"default_animation: \\\"logo_256\\\"\\n"
+  "material: \\\"/builtins/materials/sprite.material\\\"\\n"
+  "size {\\n"
+  "  x: 256.0\\n"
+  "  y: 256.0\\n"
+  "}\\n"
+  "textures {\\n"
+  "  sampler: \\\"texture_sampler\\\"\\n"
+  "  texture: \\\"/main/base.atlas\\\"\\n"
+  "}\\n"
+  "\"\n"
+  "}\n"
+  ""
+  position {
+    x: 116.371506
+    y: 708.48975
   }
 }
