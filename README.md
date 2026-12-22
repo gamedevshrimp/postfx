@@ -15,3 +15,6 @@ https://github.com/gamedevshrimp/postfx/archive/refs/tags/v0.0.2.zip
 2. Switch to `/postfx/custom.render` in the Bootstrap section.
 
 3. Add the "custom_rt" game object to the main scene.
+
+### Settings
+Enable effects in the "custom_rt" game object. 

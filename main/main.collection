@@ -6,7 +6,7 @@ instances {
     id: "custom_rt"
     properties {
       id: "vignette_enabled"
-      value: "true"
+      value: "false"
       type: PROPERTY_TYPE_BOOLEAN
     }
     properties {
