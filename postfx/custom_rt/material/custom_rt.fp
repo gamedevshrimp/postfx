@@ -1,6 +1,7 @@
 varying mediump vec2 var_texcoord0;
 
 uniform lowp sampler2D tex0;
+uniform vec4 intensity;
 
 void main()
 {

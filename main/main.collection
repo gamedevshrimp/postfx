@@ -10,8 +10,13 @@ instances {
       type: PROPERTY_TYPE_BOOLEAN
     }
     properties {
+      id: "vignette_color"
+      value: "1.0, 0.0, 0.0, 0.1"
+      type: PROPERTY_TYPE_VECTOR4
+    }
+    properties {
       id: "grayscale_enabled"
-      value: "true"
+      value: "false"
       type: PROPERTY_TYPE_BOOLEAN
     }
   }

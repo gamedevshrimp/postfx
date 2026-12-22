@@ -218,6 +218,9 @@ function init(self)
 	self.new_rt = rt_module.create_new_rt()
 	self.postprocess_rt_a = rt_module.create_new_rt()
 	self.postprocess_rt_b = rt_module.create_new_rt()
+
+	self.constants = render.constant_buffer()
+	-- self.constants.intensity = vmath.vector4(2, 1, 1, 1)
 end
 
 function update(self)
@@ -286,13 +289,14 @@ function update(self)
 	-- Apply Render targets
 	local source_rt = self.new_rt
 	local destination_rt = self.postprocess_rt_a
-
 	for _, effect in ipairs(rt_module.effects) do
 		if effect.enabled then
+			effect.pack(effect.params, self.constants)
 			destination_rt:copy_rt(
 				self.predicates.custom_rt,
 				source_rt,
-				effect.material
+				effect.material,
+				self.constants
 			)
 
 			source_rt = destination_rt
@@ -305,7 +309,7 @@ function update(self)
 		end
 	end
 
-	source_rt:draw_rt(self.predicates.custom_rt)
+	source_rt:draw_rt(self.predicates.custom_rt, self.constants)
 end
 
 function on_message(self, message_id, message)
@@ -342,7 +346,14 @@ function on_message(self, message_id, message)
 	elseif message_id == rt_module.MSG_SET_EFFECT then
 		for _, effect in ipairs(rt_module.effects) do
 			if effect.material == message.name then
-				effect.enabled = message.enabled
+				if message.enabled ~= nil then
+					effect.enabled = message.enabled
+				end
+				if message.params then
+					for k, v in pairs(message.params) do
+						effect.params[k] = v
+					end
+				end
 			end
 		end
 	end

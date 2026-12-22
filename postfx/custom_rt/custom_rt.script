@@ -1,6 +1,8 @@
 local rt_module = require("postfx.custom_rt")
 
 go.property("vignette_enabled", true)
+go.property("vignette_radius", 0.75)
+go.property("vignette_color", vmath.vector4(2, 1, 1, 1))
 go.property("grayscale_enabled", true)
 
 local effects = {
@@ -13,6 +15,10 @@ function init(self)
 		msg.post("@render:", rt_module.MSG_SET_EFFECT, {
 			name = fx.name,
 			enabled = self[fx.prop],
+			params = {
+				radius = self.vignette_radius,
+				color = self.vignette_color,
+			},
 		})
 	end
 end
